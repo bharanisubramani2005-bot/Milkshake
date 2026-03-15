@@ -333,53 +333,39 @@
         <!-- Page Title -->
         <div class="text-center fade-section" style="animation-delay: 0s">
             <h1 class="page-title">Settings</h1>
-            <p class="text-xs mt-1 opacity-50 font-medium">Customize your NutriShake experience</p>
+            <p class="text-xs mt-1 opacity-50 font-medium">Manage your account and preferences</p>
         </div>
 
+        <div class="space-y-4 pt-4">
+            <!-- User Login Card -->
+            <a href="user-profile.html" class="settings-card fade-section block no-underline" style="animation-delay: 0.14s">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-2xl">person</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-pink-700">User Profile</h3>
+                        <p class="text-xs text-pink-500/70 mt-0.5">Edit your personal details & preferences</p>
+                    </div>
+                    <span class="material-symbols-outlined text-pink-300">chevron_right</span>
+                </div>
+            </a>
 
-
-        <!-- Section 2: Theme Color -->
-        <div class="settings-card fade-section" style="animation-delay: 0.14s">
-            <div class="section-title flex items-center gap-2">
-                <span class="material-symbols-outlined text-sm">colorize</span>
-                Theme Color
-            </div>
-            <div class="color-grid" id="colorGrid">
-                <!-- Colors injected by JS -->
-            </div>
+            <!-- Admin Login Card -->
+            <a href="admin-login.html" class="settings-card fade-section block no-underline" style="animation-delay: 0.21s">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500">
+                        <span class="material-symbols-outlined text-2xl">admin_panel_settings</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-pink-700">Administrative Login</h3>
+                        <p class="text-xs text-pink-500/70 mt-0.5">Manage store, menu and analytics</p>
+                    </div>
+                    <span class="material-symbols-outlined text-pink-300">chevron_right</span>
+                </div>
+            </a>
         </div>
-
-        <!-- Section 3: Language -->
-        <div class="settings-card fade-section" style="animation-delay: 0.21s">
-            <div class="section-title flex items-center gap-2">
-                <span class="material-symbols-outlined text-sm">translate</span>
-                Language
-            </div>
-            <div class="flex gap-3">
-                <button class="lang-btn selected" data-lang="en" onclick="setLanguage('en')">English</button>
-                <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">தமிழ்</button>
-                <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
-            </div>
-        </div>
-
-        <!-- Section 4: Done Button -->
-        <div class="fade-section" style="animation-delay: 0.28s">
-            <button class="done-btn" onclick="saveAndGoHome()">DONE</button>
-        </div>
-
-        <!-- Admin link -->
-        <div class="text-center fade-section" style="animation-delay: 0.32s">
-            <a href="admin-login.html" class="admin-link">Administrative Login</a>
-        </div>
-    </div>
-
-    <!-- Toast notification -->
-    <div class="settings-toast" id="settingsToast">
-        <div
-            style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FF8C00,#FFA040);color:white;padding:12px 22px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;box-shadow:0 8px 28px rgba(255,140,0,0.35);white-space:nowrap;">
-            <span id="toastIcon" style="font-size:16px;">✅</span>
-            <span id="toastMsg">Settings saved!</span>
-        </div>
+        
     </div>
 
     <!-- Bottom Nav -->
@@ -406,207 +392,6 @@
         </a>
     </div>
 
-    <script src="cart.js"></script>
-    <script>
-        // ===========================
-        // Theme Colors Palette
-        // ===========================
-        const ACCENT_COLORS = [
-            { name: 'Brown', hex: '#8B4513' },
-            { name: 'Red', hex: '#E53935' },
-            { name: 'Mint', hex: '#66BB6A' },
-            { name: 'Cyan', hex: '#26C6DA' },
-            { name: 'Blue', hex: '#42A5F5' },
-            { name: 'Navy', hex: '#3949AB' },
-            { name: 'Teal', hex: '#009688' },
-            { name: 'Yellow', hex: '#FDD835' },
-            { name: 'Orange', hex: '#FF8C00' },
-            { name: 'Coral', hex: '#FF7043' },
-            { name: 'Purple', hex: '#AB47BC' },
-            { name: 'Rose', hex: '#EC407A' },
-        ];
-
-        // ===========================
-        // State
-        // ===========================
-        let currentAppearance = localStorage.getItem('site-theme') || 'light';
-        let currentAccent = localStorage.getItem('ns_accent') || '#FF8C00';
-        let currentLanguage = localStorage.getItem('ns_language') || 'en';
-
-        // ===========================
-        // Init
-        // ===========================
-        function init() {
-            applyAppearance(currentAppearance);
-            buildColorGrid();
-            applyAccent(currentAccent);
-            applyLanguage(currentLanguage);
-        }
-
-        // ===========================
-        // Appearance (Light / Dark)
-        // ===========================
-        function setAppearance(mode) {
-            currentAppearance = mode;
-            applyAppearance(mode);
-            localStorage.setItem('site-theme', mode);
-        }
-
-        function applyAppearance(mode) {
-            const html = document.documentElement;
-            html.classList.remove('light-theme', 'dark-theme');
-            html.classList.add(mode + '-theme');
-
-            const body = document.body;
-            body.classList.remove('light-theme', 'dark-theme');
-            body.classList.add(mode + '-theme');
-
-            // Toggle card selection
-            document.getElementById('modeLight').classList.toggle('selected', mode === 'light');
-            document.getElementById('modeDark').classList.toggle('selected', mode === 'dark');
-        }
-
-        // ===========================
-        // Theme Color
-        // ===========================
-        function buildColorGrid() {
-            const grid = document.getElementById('colorGrid');
-            grid.innerHTML = '';
-            ACCENT_COLORS.forEach(c => {
-                const dot = document.createElement('div');
-                dot.className = 'color-dot';
-                dot.style.background = c.hex;
-                dot.title = c.name;
-                dot.dataset.color = c.hex;
-                dot.addEventListener('click', () => selectAccent(c.hex));
-                grid.appendChild(dot);
-            });
-        }
-
-        function selectAccent(hex) {
-            currentAccent = hex;
-            applyAccent(hex);
-            localStorage.setItem('ns_accent', hex);
-        }
-
-        function applyAccent(hex) {
-            // Highlight selected dot
-            document.querySelectorAll('.color-dot').forEach(dot => {
-                dot.classList.toggle('selected', dot.dataset.color === hex);
-            });
-
-            // Update Done button gradient
-            const doneBtn = document.querySelector('.done-btn');
-            if (doneBtn) {
-                doneBtn.style.background = `linear-gradient(135deg, ${hex}, ${lightenColor(hex, 25)})`;
-                doneBtn.style.boxShadow = `0 8px 30px ${hex}55`;
-            }
-
-            // Update mode card borders — only selected gets accent
-            document.querySelectorAll('.mode-card').forEach(card => {
-                if (card.classList.contains('selected')) {
-                    card.style.borderColor = hex;
-                    card.style.boxShadow = `0 0 20px ${hex}40, 0 4px 16px ${hex}20`;
-                } else {
-                    card.style.borderColor = '';
-                    card.style.boxShadow = '';
-                }
-            });
-
-            // Update selected language button
-            document.querySelectorAll('.lang-btn.selected').forEach(btn => {
-                btn.style.background = `linear-gradient(135deg, ${hex}, ${lightenColor(hex, 25)})`;
-                btn.style.boxShadow = `0 6px 22px ${hex}55`;
-            });
-
-            // Store as CSS custom property for potential use
-            document.documentElement.style.setProperty('--ns-accent', hex);
-        }
-
-        function lightenColor(hex, percent) {
-            const num = parseInt(hex.replace('#', ''), 16);
-            const r = Math.min(255, (num >> 16) + Math.round(2.55 * percent));
-            const g = Math.min(255, ((num >> 8) & 0x00FF) + Math.round(2.55 * percent));
-            const b = Math.min(255, (num & 0x0000FF) + Math.round(2.55 * percent));
-            return `#${(1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1)}`;
-        }
-
-        // ===========================
-        // Language
-        // ===========================
-        function setLanguage(lang) {
-            currentLanguage = lang;
-            applyLanguage(lang);
-            localStorage.setItem('ns_language', lang);
-        }
-
-        function applyLanguage(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                const isSelected = btn.dataset.lang === lang;
-                btn.classList.toggle('selected', isSelected);
-                if (isSelected) {
-                    btn.style.background = `linear-gradient(135deg, ${currentAccent}, ${lightenColor(currentAccent, 25)})`;
-                    btn.style.boxShadow = `0 6px 22px ${currentAccent}55`;
-                    btn.style.borderColor = 'transparent';
-                    btn.style.color = 'white';
-                } else {
-                    btn.style.background = 'transparent';
-                    btn.style.boxShadow = 'none';
-                    btn.style.borderColor = '';
-                    btn.style.color = '';
-                }
-            });
-        }
-
-        // ===========================
-        // Done — Save & Navigate
-        // ===========================
-        function saveAndGoHome() {
-            localStorage.setItem('site-theme', currentAppearance);
-            localStorage.setItem('ns_accent', currentAccent);
-            localStorage.setItem('ns_language', currentLanguage);
-            showSettingsToast('Settings saved!', '✅');
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 800);
-        }
-
-        // ===========================
-        // Admin Login
-        // ===========================
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            showSettingsToast('Admin access coming soon', '🔐');
-        }
-
-        // ===========================
-        // Toast
-        // ===========================
-        let _sToastTimer;
-        function showSettingsToast(msg, icon = '✅') {
-            const toast = document.getElementById('settingsToast');
-            document.getElementById('toastMsg').textContent = msg;
-            document.getElementById('toastIcon').textContent = icon;
-            clearTimeout(_sToastTimer);
-            toast.classList.add('visible');
-            _sToastTimer = setTimeout(() => {
-                toast.classList.remove('visible');
-            }, 2200);
-        }
-
-        // ===========================
-        // Re-apply accent on mode-card selection changes
-        // ===========================
-        const origSetAppearance = setAppearance;
-        setAppearance = function (mode) {
-            origSetAppearance(mode);
-            // Re-apply accent colors to newly selected card
-            setTimeout(() => applyAccent(currentAccent), 50);
-        };
-
-        // Init on load
-        init();
-    </script>
 </body>
 
 </html>

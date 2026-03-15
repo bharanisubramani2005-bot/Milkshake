@@ -176,43 +176,116 @@
             background: white;
             box-shadow: 0 0 0 4px rgba(255, 79, 129, 0.1);
         }
+
+        /* Order Cards Styling */
+        .order-card {
+            background: white;
+            border-radius: 24px;
+            border: 1.5px solid rgba(255, 79, 129, 0.08);
+            box-shadow: 0 4px 20px rgba(255, 79, 129, 0.04);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .status-pending { background: #FEF3C7; color: #D97706; }
+        .status-preparing { background: #DBEAFE; color: #2563EB; }
+        .status-ready { background: #D1FAE5; color: #059669; }
+        .status-completed { background: #F3F4F6; color: #4B5563; }
+
+        .tab-btn {
+            position: relative;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            color: #FF4F81;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #FF4F81;
+            border-radius: 3px 3px 0 0;
+        }
     </style>
 </head>
 
 <body>
 
     <!-- Header -->
-    <header class="glass-nav sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
-        <div>
-            <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">ADMIN DASHBOARD</h1>
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Management Console</p>
+    <header class="glass-nav sticky top-0 z-50 px-6 py-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">ADMIN DASHBOARD</h1>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Management Console</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="addNewBtn" onclick="openModal()"
+                    class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">add</span>
+                    ADD NEW ITEM
+                </button>
+                <button onclick="handleLogout()"
+                    class="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+            </div>
         </div>
-        <div class="flex items-center gap-4">
-            <button onclick="openModal()"
-                class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2">
-                <span class="material-symbols-outlined text-lg">add</span>
-                ADD NEW ITEM
-            </button>
-            <button onclick="handleLogout()"
-                class="p-2.5 rounded-xl hover:bg-slate-100 text-slate-400 transition-colors">
-                <span class="material-symbols-outlined">logout</span>
-            </button>
+        
+        <div class="flex items-center gap-2 border-t border-slate-100 pt-2 -mb-4">
+            <button onclick="switchTab('menu')" id="tabMenu" class="tab-btn active">Menu Management</button>
+            <button onclick="switchTab('orders')" id="tabOrders" class="tab-btn">Customer Orders <span id="orderCountBadge" class="hidden ml-1 px-1.5 py-0.5 bg-secondary text-white text-[9px] rounded-full">0</span></button>
         </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-6 py-8">
-        <div id="menuGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Cards injected by JS -->
+        <!-- Menu Management Section -->
+        <div id="sectionMenu" class="tab-section">
+            <div id="menuGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Menu cards injected by JS -->
+            </div>
+            
+            <div id="emptyMenuState" class="hidden py-20 text-center">
+                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-4xl text-slate-300">inventory_2</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-500">No menu items found</h3>
+                <p class="text-sm text-slate-400 mt-1">Click 'Add New Item' to create one.</p>
+            </div>
         </div>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden py-20 text-center">
-            <div
-                class="w-20 h-20 bg-slate-100 dark:bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span class="material-symbols-outlined text-4xl text-slate-300">inventory_2</span>
+        <!-- Orders Section -->
+        <div id="sectionOrders" class="tab-section hidden">
+            <div id="ordersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Order cards injected by JS -->
             </div>
-            <h3 class="text-lg font-bold text-slate-500">No menu items found</h3>
-            <p class="text-sm text-slate-400 mt-1">Click 'Add New Item' to create one.</p>
+
+            <div id="emptyOrdersState" class="hidden py-20 text-center">
+                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-4xl text-slate-300">shopping_bag</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-500">No orders yet</h3>
+                <p class="text-sm text-slate-400 mt-1">New customer orders will appear here automatically.</p>
+            </div>
         </div>
     </main>
 
@@ -298,7 +371,7 @@
 
         function renderGrid() {
             const grid = document.getElementById('menuGrid');
-            const emptyState = document.getElementById('emptyState');
+            const emptyState = document.getElementById('emptyMenuState');
             grid.innerHTML = '';
 
             if (menuItems.length === 0) {
@@ -392,6 +465,147 @@
 
         // Initial render
         renderGrid();
+
+        // --- Tab Logic ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            
+            if (tab === 'menu') {
+                document.getElementById('tabMenu').classList.add('active');
+                document.getElementById('sectionMenu').classList.remove('hidden');
+                document.getElementById('addNewBtn').classList.remove('hidden');
+                renderGrid();
+            } else {
+                document.getElementById('tabOrders').classList.add('active');
+                document.getElementById('sectionOrders').classList.remove('hidden');
+                document.getElementById('addNewBtn').classList.add('hidden');
+                renderOrders();
+            }
+        }
+
+        // --- Order Management ---
+        const ORDERS_STORAGE_KEY = 'nutrishake_orders';
+
+        function renderOrders() {
+            const grid = document.getElementById('ordersGrid');
+            const emptyState = document.getElementById('emptyOrdersState');
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+            
+            grid.innerHTML = '';
+
+            if (orders.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                document.getElementById('orderCountBadge').classList.add('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            
+            const badge = document.getElementById('orderCountBadge');
+            badge.textContent = orders.length;
+            badge.classList.remove('hidden');
+
+            orders.forEach((order, index) => {
+                const card = document.createElement('div');
+                card.className = 'order-card';
+                
+                const timeData = order.time ? new Date(order.time) : new Date();
+                const orderTime = timeData.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const orderDate = timeData.toLocaleDateString();
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${orderIdLabel(order.id)}</span>
+                            <h3 class="text-base font-extrabold text-slate-800 mt-0.5">${order.customerName}</h3>
+                            <p class="text-xs text-slate-500 font-medium">${order.customerPhone}</p>
+                        </div>
+                        <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span>
+                    </div>
+
+                    <div class="space-y-3 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        ${order.items.map(item => `
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-bold text-slate-700">${item.quantity}× ${item.name} <span class="text-[10px] text-slate-400">(${item.size})</span></span>
+                                <span class="font-bold text-slate-800">₹${item.price * item.quantity}</span>
+                            </div>
+                        `).join('')}
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-200 mt-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Total Amount</span>
+                            <span class="text-lg font-black text-secondary">₹${order.totalPrice}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1 mb-6 px-1">
+                        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
+                            <span class="font-medium truncate">${order.address}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-400">
+                            <span class="material-symbols-outlined text-sm">schedule</span>
+                            <span class="font-bold">${orderTime}, ${orderDate}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mt-auto pt-4 border-t border-slate-50">
+                        <select onchange="updateOrderStatus(${index}, this.value)" class="flex-1 bg-slate-100 border-none rounded-xl text-xs font-bold py-2.5 px-3 focus:ring-2 focus:ring-secondary/20">
+                            <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>SET PENDING</option>
+                            <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>SET PREPARING</option>
+                            <option value="Ready" ${order.status === 'Ready' ? 'selected' : ''}>SET READY</option>
+                            <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>SET COMPLETED</option>
+                        </select>
+                        <button onclick="deleteOrder(${index})" class="p-2.5 bg-red-50 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function orderIdLabel(id) {
+            if (!id) return '#000000';
+            return id.toString().startsWith('#') ? id : '#' + id;
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+            orders[index].status = newStatus;
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+            renderOrders();
+        }
+
+        function deleteOrder(index) {
+            if (confirm('Delete this order record?')) {
+                const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+                orders.splice(index, 1);
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+                renderOrders();
+            }
+        }
+
+        // Auto refresh orders every 10 seconds if on orders tab
+        setInterval(() => {
+            const tabOrders = document.getElementById('tabOrders');
+            if (tabOrders && tabOrders.classList.contains('active')) {
+                renderOrders();
+            } else {
+                const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+                const badge = document.getElementById('orderCountBadge');
+                if (badge) {
+                    if (orders.length > 0) {
+                        badge.textContent = orders.length;
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+            }
+        }, 10000);
+
     </script>
 </body>
 

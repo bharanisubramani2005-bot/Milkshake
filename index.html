@@ -1065,11 +1065,92 @@
         <div class="splash-text">🥤🍭 Loading Menu...🍭🧁</div>
     </div>
 
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay"
+        class="fixed inset-0 bg-black/50 z-[100] opacity-0 pointer-events-none transition-opacity duration-300"
+        onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebarMenu"
+        class="fixed top-0 left-0 h-full w-72 bg-bg-dark z-[101] shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Close Button -->
+        <div class="flex justify-end p-4">
+            <button onclick="toggleSidebar()"
+                class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- User Profile Card -->
+        <div class="px-6 pb-6 border-b border-primary/10">
+            <div
+                class="bg-gradient-to-br from-primary/20 to-secondary/10 p-5 rounded-2xl flex flex-col items-center text-center shadow-sm border border-white/40">
+                <div
+                    class="relative w-20 h-20 mb-3 rounded-full overflow-hidden border-4 border-white shadow-md bg-white flex items-center justify-center">
+                    <img id="sidebarProfileImg"
+                        src="https://ui-avatars.com/api/?name=Guest+User&background=FF7EB6&color=fff&size=128"
+                        alt="Profile Picture" class="w-full h-full object-cover">
+                </div>
+                <h3 id="sidebarProfileName" class="text-lg font-bold text-pink-600 mb-0.5">Guest User</h3>
+                <p id="sidebarProfileEmail" class="text-xs text-pink-500/70 font-medium tracking-wide">Login to sync
+                    your profile</p>
+
+                <a href="user-profile.html"
+                    class="mt-4 bg-white/70 hover:bg-white text-primary text-xs font-bold px-4 py-1.5 rounded-full transition-colors shadow-sm inline-block">
+                    Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-pink-600 transition-colors">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span>
+                <span class="font-bold text-sm">Home</span>
+            </a>
+            <a href="menu.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-pink-600/70 hover:text-pink-600 transition-colors">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="font-bold text-sm">Explore Menu</span>
+            </a>
+            <a href="deals.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-pink-600/70 hover:text-pink-600 transition-colors">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="font-bold text-sm">Offers & Deals</span>
+            </a>
+            <a href="cart.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-pink-600/70 hover:text-pink-600 transition-colors">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="font-bold text-sm">My Cart</span>
+            </a>
+            <a href="wishlist.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-pink-600/70 hover:text-pink-600 transition-colors">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="font-bold text-sm">Wishlist</span>
+            </a>
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="p-4 border-t border-primary/10 space-y-2">
+            <a href="settings.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/50 hover:bg-white text-pink-600 transition-colors shadow-sm border border-white/60">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-bold text-sm">Settings</span>
+            </a>
+            <button onclick="handleLogout()"
+                class="w-full flex items-center justify-center gap-2 px-4 py-3 border-2 border-primary/20 text-primary rounded-xl font-bold text-sm hover:bg-primary/5 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                Log Out
+            </button>
+        </div>
+    </div>
+
     <!-- 1. Sticky Navbar -->
     <nav
         class="sticky top-0 z-50 bg-bg-darker/90 backdrop-blur-xl border-b border-primary/10 px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <span
+            <span onclick="toggleSidebar()"
                 class="material-symbols-outlined text-primary text-3xl cursor-pointer hover:scale-110 transition-transform">menu</span>
             <h1 class="text-xl font-extrabold tracking-tight">
                 <span class="text-primary">Nutri</span><span class="text-white">Shake</span>
@@ -1620,7 +1701,7 @@
                     <span class="text-primary">Nutri</span><span class="text-white">Shake</span>
                     <span class="text-secondary text-sm font-bold ml-0.5">Bar</span>
                 </h4>
-                <p class="text-xs text-white/50">Fresh. Creamy. Energizing.</p>
+                <p class="text-xs text-pink-500">Fresh. Creamy. Energizing.</p>
             </div>
             <div class="grid grid-cols-2 gap-8 mb-10">
                 <div>
@@ -1662,16 +1743,16 @@
             <span class="material-symbols-outlined fill-1">home</span>
             <span class="text-[10px] font-bold">Home</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-primary transition-colors" href="menu.html">
+        <a class="flex flex-col items-center gap-1 text-pink-500 hover:text-primary transition-colors" href="menu.html">
             <span class="material-symbols-outlined">restaurant_menu</span>
             <span class="text-[10px] font-medium">Menu</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-primary transition-colors"
+        <a class="flex flex-col items-center gap-1 text-pink-500 hover:text-primary transition-colors"
             href="deals.html">
             <span class="material-symbols-outlined">local_offer</span>
             <span class="text-[10px] font-medium">Deals</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-primary transition-colors"
+        <a class="flex flex-col items-center gap-1 text-pink-500 hover:text-primary transition-colors"
             href="settings.html">
             <span class="material-symbols-outlined">settings</span>
             <span class="text-[10px] font-medium">Settings</span>
@@ -1692,6 +1773,18 @@
         </div>
     </div>
     <div class="wipe-overlay" id="wipeOverlay"></div>
+
+    <!-- Explore Menu Splash Overlay -->
+    <div id="menuSplash">
+        <!-- Rings and dynamic elements will be injected here -->
+        <div class="ms-glass-wrap" id="msGlassWrap">
+            <div class="ms-glass-icon">🍉</div>
+            <div class="ms-label">Preparing Menu</div>
+            <div class="ms-dots2">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
 
     <script src="cart.js"></script>
     <script src="wishlist.js"></script>
@@ -1720,14 +1813,71 @@
             // This would normally show a dropdown
             console.log("Searching for: " + input);
         }
-        function triggerSplash() {
+        function openMenuSplash() {
             const btn = document.getElementById('exploreMenuBtn');
-            const overlay = document.getElementById('splashOverlay');
-            btn.classList.add('btn-splash-click');
-            overlay.classList.add('active');
+            const splash = document.getElementById('menuSplash');
+
+            // Button click animation
+            btn.classList.add('clicked');
+
+            // Generate random liquid drops
+            for (let i = 0; i < 12; i++) {
+                let drop = document.createElement('div');
+                drop.className = 'ms-drop';
+                let size = Math.random() * 15 + 8;
+                drop.style.width = size + 'px';
+                drop.style.height = size + 'px';
+                drop.style.background = Math.random() > 0.5 ? '#FF4F81' : '#FFC107'; // pink or yellow
+                drop.style.left = '50%';
+                drop.style.top = '50%';
+
+                // Random CSS vars for animation
+                let angle = Math.random() * Math.PI * 2;
+                let dist = Math.random() * 100 + 50;
+                let tx = Math.cos(angle) * dist;
+                let ty = Math.sin(angle) * dist - 50; // Bias upwards
+
+                drop.style.setProperty('--tx', tx + 'px');
+                drop.style.setProperty('--ty', ty + 'px');
+                drop.style.setProperty('--dur', (Math.random() * 0.4 + 0.5) + 's');
+                drop.style.setProperty('--delay', (Math.random() * 0.2) + 's');
+
+                splash.appendChild(drop);
+            }
+
+            // Generate Rings
+            for (let i = 0; i < 3; i++) {
+                let ring = document.createElement('div');
+                ring.className = 'ms-ring';
+                ring.style.width = (100 + i * 80) + 'px';
+                ring.style.height = (100 + i * 80) + 'px';
+                ring.style.setProperty('--rdur', (0.8 + i * 0.2) + 's');
+                ring.style.setProperty('--rdelay', (i * 0.1) + 's');
+                splash.appendChild(ring);
+            }
+
+            // Generate glitters
+            const emojis = ['✨', '💖', '💦', '🍓'];
+            for (let i = 0; i < 8; i++) {
+                let gl = document.createElement('div');
+                gl.className = 'ms-glitter';
+                gl.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                gl.style.left = (Math.random() * 80 + 10) + '%';
+                gl.style.top = (Math.random() * 80 + 10) + '%';
+                gl.style.setProperty('--gd', (Math.random() * 0.5) + 's');
+                splash.appendChild(gl);
+            }
+
+            // Show splash overlay
+            splash.classList.add('active');
+
+            // Redirect after 1.8s
             setTimeout(() => {
-                window.location.href = 'menu.html';
-            }, 1500);
+                splash.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = 'menu.html';
+                }, 400);
+            }, 1800);
         }
 
         // ============================
@@ -2049,6 +2199,61 @@
                 window.location.href = 'cart.html';
             }
         }
+
+        // ============================
+        // Sidebar & User Profile Logic
+        // ============================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            if (sidebar.classList.contains('-translate-x-full')) {
+                // Open
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                loadUserProfileSidebar();
+            } else {
+                // Close
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function loadUserProfileSidebar() {
+            const profileData = JSON.parse(localStorage.getItem('nutrishake_user_profile') || 'null');
+            const imgEl = document.getElementById('sidebarProfileImg');
+            const nameEl = document.getElementById('sidebarProfileName');
+            const emailEl = document.getElementById('sidebarProfileEmail');
+
+            if (profileData) {
+                nameEl.textContent = profileData.name || 'User';
+                emailEl.textContent = profileData.email || '';
+                if (profileData.profilePic) {
+                    imgEl.src = profileData.profilePic;
+                } else {
+                    imgEl.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profileData.name || 'User')}&background=FF7EB6&color=fff&size=128`;
+                }
+            } else {
+                nameEl.textContent = 'Guest User';
+                emailEl.textContent = 'Login to sync your profile';
+                imgEl.src = 'https://ui-avatars.com/api/?name=Guest+User&background=FF7EB6&color=fff&size=128';
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('nutrishake_user_profile');
+            loadUserProfileSidebar();
+            showToast('Logged out successfully', '👋');
+            setTimeout(() => {
+                toggleSidebar();
+            }, 1000);
+        }
+
+        // Load profile data on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserProfileSidebar();
+        });
+
     </script>
 </body>
 

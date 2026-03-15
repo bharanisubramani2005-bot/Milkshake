@@ -705,6 +705,25 @@
                 let total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
                 const orderId = '#' + Math.floor(Math.random() * 900000 + 100000);
 
+                // --- SAVE ORDER TO LOCALSTORAGE FOR ADMIN ---
+                const newOrder = {
+                    id: orderId,
+                    customerName: addr.name,
+                    customerPhone: addr.phone,
+                    items: cart.map(i => ({ name: i.name, quantity: i.quantity, price: i.price, size: i.size })),
+                    totalPrice: total,
+                    time: new Date().toISOString(),
+                    status: 'Pending',
+                    address: `${addr.street}, ${addr.city} - ${addr.pincode}`,
+                    notes: addr.notes,
+                    paymentMode: paymentMode
+                };
+
+                const existingOrders = JSON.parse(localStorage.getItem('nutrishake_orders') || '[]');
+                existingOrders.unshift(newOrder); // Newest first
+                localStorage.setItem('nutrishake_orders', JSON.stringify(existingOrders));
+                // -------------------------------------------
+
                 // Populate success
                 document.getElementById('successTotal').textContent = '₹' + total;
                 document.getElementById('successOrderId').textContent = orderId;
