@@ -144,19 +144,19 @@
     </style>
 </head>
 
-<body class="bg-bg-dark text-white font-display">
+<body class="bg-bg-dark text-rose-800 font-display">
 
     <!-- Navbar -->
     <nav
         class="sticky top-0 z-50 bg-bg-darker/90 backdrop-blur-xl border-b border-secondary/10 px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
             <button onclick="window.history.back()"
-                class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all active:scale-90">
-                <span class="material-symbols-outlined text-white/70 text-xl">arrow_back</span>
+                class="w-9 h-9 rounded-full bg-secondary/10 hover:bg-secondary/20 flex items-center justify-center transition-all active:scale-90">
+                <span class="material-symbols-outlined text-rose-800 text-xl">arrow_back</span>
             </button>
             <div>
                 <h1 class="text-lg font-extrabold tracking-tight">
-                    <span class="text-secondary">My</span> <span class="text-white">Wishlist</span>
+                    <span class="text-secondary">My</span> <span class="text-rose-800">Wishlist</span>
                 </h1>
             </div>
         </div>
@@ -166,7 +166,7 @@
                 0 saved
             </span>
             <button onclick="clearAllWishlist()"
-                class="text-[10px] font-bold text-white/30 hover:text-secondary transition-colors px-2 py-1 rounded-lg hover:bg-secondary/10"
+                class="text-[10px] font-bold text-rose-800/60 hover:text-secondary transition-colors px-2 py-1 rounded-lg hover:bg-secondary/10"
                 id="clearAllBtn" style="display:none;">
                 Clear All
             </button>
@@ -176,16 +176,16 @@
     <!-- Hero Banner -->
     <div class="px-4 pt-6 pb-3">
         <div
-            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/25 via-pink-900/20 to-bg-darker p-5 border border-secondary/15">
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/25 via-rose-300/30 to-bg-darker p-5 border border-secondary/15">
             <div class="absolute right-4 top-1/2 -translate-y-1/2 text-5xl float-icon pointer-events-none select-none">
-                💗</div>
-            <h2 class="text-xl font-extrabold text-white pr-14">Your Loved Drinks</h2>
-            <p class="text-xs text-white/45 mt-1">All your favourites, saved in one place</p>
+                ❤️</div>
+            <h2 class="text-xl font-extrabold text-rose-800 pr-14">Your Loved Drinks</h2>
+            <p class="text-xs text-rose-800/70 mt-1">All your favourites, saved in one place</p>
             <div class="flex gap-2 mt-3">
                 <span
                     class="text-[10px] font-bold bg-secondary/20 text-secondary px-2.5 py-1 rounded-full border border-secondary/20">❤️
                     Wishlisted</span>
-                <span class="text-[10px] font-bold bg-white/5 text-white/40 px-2.5 py-1 rounded-full">Tap heart to
+                <span class="text-[10px] font-bold bg-secondary/10 text-rose-800/60 px-2.5 py-1 rounded-full">Tap heart to
                     remove</span>
             </div>
         </div>
@@ -199,10 +199,10 @@
     <!-- Empty State -->
     <div id="emptyState" class="hidden px-4 py-16 flex flex-col items-center justify-center text-center">
         <div
-            class="bg-gradient-to-br from-secondary/10 via-pink-900/10 to-bg-darker rounded-3xl p-10 border border-secondary/10 max-w-sm mx-auto">
-            <div class="text-6xl mb-4 float-icon">🫀</div>
-            <h3 class="text-xl font-extrabold text-white mb-2">Nothing saved yet!</h3>
-            <p class="text-sm text-white/40 mb-6">Tap the <span class="text-secondary font-bold">❤️ heart</span> on any
+            class="bg-gradient-to-br from-secondary/10 via-rose-200/20 to-bg-darker rounded-3xl p-10 border border-secondary/10 max-w-sm mx-auto">
+            <div class="text-6xl mb-4 float-icon">🥤❤️</div>
+            <h3 class="text-xl font-extrabold text-rose-800 mb-2">Nothing saved yet!</h3>
+            <p class="text-sm text-rose-800/60 mb-6">Tap the <span class="text-secondary font-bold">❤️ heart</span> on any
                 drink to save it here.</p>
             <button onclick="window.location.href='menu.html'"
                 class="bg-secondary text-white px-8 py-3 rounded-2xl font-extrabold text-sm hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-secondary/30">
@@ -214,25 +214,26 @@
 
     <!-- Bottom Nav -->
     <div
-        class="fixed bottom-0 left-0 right-0 z-50 bg-bg-darker/95 backdrop-blur-xl border-t border-white/5 px-4 py-2.5 flex justify-between items-center">
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-secondary transition-colors"
+        class="fixed bottom-0 left-0 right-0 z-50 bg-bg-darker/95 backdrop-blur-xl border-t border-secondary/10 px-4 py-2.5 flex justify-around items-center">
+        <a class="flex flex-col items-center gap-1 text-rose-800/40 hover:text-secondary transition-colors"
             href="index.html">
             <span class="material-symbols-outlined">home</span>
-            <span class="text-[10px] font-medium">Home</span>
+            <span class="text-[10px] font-bold">Home</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-secondary transition-colors"
+        <a class="flex flex-col items-center gap-1 text-rose-800/40 hover:text-secondary transition-colors"
             href="menu.html">
             <span class="material-symbols-outlined">restaurant_menu</span>
-            <span class="text-[10px] font-medium">Menu</span>
+            <span class="text-[10px] font-bold">Menu</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-secondary" href="wishlist.html">
-            <span class="material-symbols-outlined fill-1">favorite</span>
-            <span class="text-[10px] font-bold">Wishlist</span>
+        <a class="flex flex-col items-center gap-1 text-rose-800/40 hover:text-secondary transition-colors"
+            href="deals.html">
+            <span class="material-symbols-outlined">local_offer</span>
+            <span class="text-[10px] font-bold">Deals</span>
         </a>
-        <a class="flex flex-col items-center gap-1 text-white/40 hover:text-secondary transition-colors"
-            href="cart.html">
-            <span class="material-symbols-outlined">shopping_cart</span>
-            <span class="text-[10px] font-medium">Cart</span>
+        <a class="flex flex-col items-center gap-1 text-rose-800/40 hover:text-secondary transition-colors"
+            href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold">Settings</span>
         </a>
     </div>
 
@@ -283,8 +284,8 @@
                     <div class="p-4">
                         <div class="flex justify-between items-start gap-3">
                             <div class="flex-1 min-w-0">
-                                <h4 class="font-extrabold text-white text-base truncate">${item.name}</h4>
-                                <p class="text-[11px] text-white/45 mt-0.5 line-clamp-2">${item.desc || 'A delicious drink from NutriShake Bar'}</p>
+                                <h4 class="font-extrabold text-rose-800 text-base truncate">${item.name}</h4>
+                                <p class="text-[11px] text-rose-800/45 mt-0.5 line-clamp-2">${item.desc || 'A delicious drink from NutriShake Bar'}</p>
                             </div>
                             <div class="flex-shrink-0 text-right">
                                 <div class="text-secondary font-extrabold text-lg">₹${item.price || '—'}</div>
@@ -297,7 +298,7 @@
                                 Add to Cart
                             </button>
                             <button onclick="event.stopPropagation(); openDetail(${JSON.stringify(item).replace(/"/g, '&quot;')})"
-                                class="bg-white/5 hover:bg-white/10 text-white/70 px-4 py-2.5 rounded-xl font-bold text-sm transition-all border border-white/5">
+                                class="bg-secondary/5 hover:bg-secondary/10 text-rose-800/70 px-4 py-2.5 rounded-xl font-bold text-sm transition-all border border-secondary/5">
                                 View
                             </button>
                         </div>
